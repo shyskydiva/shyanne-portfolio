@@ -6,6 +6,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
+  flex: 1;             /* fills the card beside (compact) or below (full) the image… */
+  align-self: stretch; /* …so the date can sit on the right */
   min-width: 0; /* lets long titles wrap instead of pushing the card wider */
 }
 
@@ -40,27 +42,29 @@
   align-items: flex-start;
   gap: 15px;
 }
-/* Same shape as the screenshots (1000 × 544) so nothing gets cropped.
+/* Same shape as the screenshots (990 × 544) so nothing gets cropped.
    96px wide on mobile → 140px on desktop (≈ the 82px Figma height); height follows width. */
 .project-card--compact .project-card__thumb {
   flex: none;
   width: clamp(96px, 3.318vw + 82.66px, 140px);
-  aspect-ratio: 1000 / 544;
+  aspect-ratio: 990 / 544;
 }
 /* Title: 16px on mobile → 20px on desktop (Figma) */
 .project-card--compact .card-title {
   font-size: clamp(16px, 0.302vw + 14.79px, 20px);
 }
 
-/* ---------- Full (Projects): image on top ---------- */
+/* ---------- Full (Projects): image on top, then text — same at every size ---------- */
 .project-card--full {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
+/* Same shape as the screenshots (990 × 544), so the whole image shows */
 .project-card--full .project-card__thumb {
-  aspect-ratio: 16 / 9; /* height follows the card width */
+  aspect-ratio: 990 / 544;
 }
+.project-card--full .tag-list { margin-top: 8px; } /* a little extra room after the description */
 
 .project-card__links {
   display: flex;

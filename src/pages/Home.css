@@ -1,5 +1,5 @@
-/* Home page — the cards under the hero and the featured projects.
-   Card shell, labels and text styles come from global.css. */
+/* Home page — the current role and experience cards under the hero.
+   Card shell, labels, text styles and the project grid come from global.css. */
 
 /* Cards keep their own height (as in Figma) instead of stretching to match */
 .home-cards { align-items: start; }
@@ -54,11 +54,3 @@
   white-space: nowrap;
 }
 
-/* ---------- Featured projects ---------- */
-/* Up to 3 columns (~496px each at 1728, as in Figma). auto-fill keeps
-   empty slots, so 2 projects stay card-sized instead of stretching wide. */
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
-  gap: var(--grid-gap);
-}

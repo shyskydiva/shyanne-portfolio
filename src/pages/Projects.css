@@ -1,0 +1,8 @@
+/* Projects page — spacing under the filter buttons.
+   The grid is .project-grid in global.css (shared with Home);
+   cards, buttons and toggles are styled in global.css / ProjectCard.css. */
+.projects-list,
+.projects-empty {
+  margin-top: 26px;
+}
+.projects-empty { color: var(--muted); }

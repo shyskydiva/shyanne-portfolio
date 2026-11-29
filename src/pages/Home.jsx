@@ -72,11 +72,13 @@ export default function Home() {
           <h2 id="featured-title" className="section-title">Featured Projects</h2>
           <Link to="/projects" className="text-link">see all projects →</Link>
         </div>
-        <div className="featured-grid">
+        <ul className="project-grid">
           {featured.map((project) => (
-            <ProjectCard key={project.id} project={project} variant="compact" />
+            <li key={project.id}>
+              <ProjectCard project={project} variant="compact" />
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </>
   );

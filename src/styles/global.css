@@ -127,6 +127,20 @@ a { color: inherit; }
   .hero > .avatar--home { justify-self: start; } /* small and left-aligned on mobile Home */
 }
 
+/* Project cards (Home featured + Projects page): up to 3 columns at 1728,
+   2 on tablets, 1 on phones. auto-fill keeps empty slots, so a short row
+   stays card-sized instead of stretching wide. */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: var(--grid-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.project-grid > li { display: flex; }   /* lets each card fill its cell… */
+.project-grid > li > .card { flex: 1; } /* …so cards in a row match heights */
+
 .card-grid {
   display: grid;
   gap: var(--grid-gap);

@@ -2,11 +2,13 @@ import './ProjectCard.css';
 
 /* One reusable card for a project. Built on the global .card styles.
    - variant="compact" (Home): small image on the left; label, title, tags on the right
-   - variant="full" (Projects): image on top, then label + date, title, description, tags, links
+   - variant="full" (Projects): image on top; label + date, title, description, tags, links
+   - headingLevel: 3 under a section h2 (Home), 2 straight under the page h1 (Projects)
    Props are like function arguments for components. */
-export default function ProjectCard({ project, variant = 'compact' }) {
+export default function ProjectCard({ project, variant = 'compact', headingLevel = 3 }) {
   const { title, label, when, thumb, desc, tags, links } = project; // "destructuring" pulls fields out of the object
   const isFull = variant === 'full';
+  const Heading = `h${headingLevel}`; // a tag name in a variable can be used as a component
 
   return (
     <article className={`card project-card project-card--${variant} ${isFull ? '' : 'card--compact'}`}>
@@ -20,7 +22,7 @@ export default function ProjectCard({ project, variant = 'compact' }) {
           <span className="project-card__label">{label}</span>
           {isFull && <span className="meta">{when}</span>}
         </p>
-        <h3 className="card-title">{title}</h3>
+        <Heading className="card-title">{title}</Heading>
 
         {isFull && <p className="card-text">{desc}</p>}
 

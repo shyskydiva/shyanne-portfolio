@@ -6,6 +6,6 @@ import { useEffect } from 'react';
  */
 export default function useDocumentTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} · Shyanne Cortes` : 'Shyanne Cortes · Portfolio';
+    document.title = title ? `${title} · Shyanne Cortes` : 'Portfolio · Shyanne Cortes';
   }, [title]);
 }

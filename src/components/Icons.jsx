@@ -51,3 +51,10 @@ export const CloudIcon = () => (
     <path d="M6 14a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 17.6 3.2 5.4 5.4 0 1 1 18.5 14z" />
   </svg>
 );
+
+/* Arrow for the "float to my projects" button — points down to Featured Projects */
+export const ArrowDownIcon = () => (
+  <svg {...base} width={20} height={20} strokeWidth="2.6">
+    <path d="M12 5v14M6 13l6 6 6-6" />
+  </svg>
+);

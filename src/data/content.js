@@ -9,7 +9,7 @@ export const site = {
 };
 
 export const currentRole = {
-  title: 'Test Engineer co-op @ Amplify',
+  title: 'Test Engineer Co-op @ Amplify',
   summary: 'Migrating test suites to Python with pytest, building API and load tests, and tracking down issues with Datadog and CloudWatch.',
   dates: 'May - Dec 2026',
   progress: 7, // months done out of 8 — fills the little progress bar
@@ -23,4 +23,84 @@ export const highlights = [
   { text: 'Programs Chair: National Society of Black Engineers (NSBE)', date: 'Aug 2025 - May 2026' },
   { text: 'Secretary: Caribbean Student Association (CSA)', date: 'Aug 2024 - Mar 2025' },
   { text: 'Vice President: User Experience Club (UX Club)', date: 'Jan 2023 - May 2023' },
+];
+
+export const experience = [
+  {
+    role: 'Test Engineer Co-op',
+    org: 'Amplify',
+    dates: 'May - Dec 2026',
+    summary:
+      'Migrated 4 JavaScript test suites to Python with pytest, built Selenium regression tests in Java, and wrote API and load tests to catch issues before release. Investigated bugs and monitored app health with Datadog and AWS CloudWatch.',
+  },
+  {
+    role: 'Web Developer Intern',
+    org: 'Saunders College of Business',
+    dates: 'Jan - May 2026',
+    summary:
+      'Built and maintained responsive pages with PHP (CodeIgniter), HTML, CSS and JavaScript, designing each layout in Figma first. Worked with staff to restructure content and make the site easier to navigate.',
+  },
+  {
+    role: 'Web Designer',
+    org: 'Magic Spell Studios',
+    dates: 'Mar - Jun 2025',
+    summary:
+      'Designed and built client-facing websites with HTML, CSS, JavaScript, Wix and Squarespace, then refined them through client feedback to be faster, more responsive and more accessible.',
+  },
+];
+
+
+/* Skills shown as tags on the About page — the 12 most relevant to
+   full-stack / software developer and UX roles. Order here = order on the page. */
+export const skills = [
+  'JavaScript / TypeScript',
+  'Python',
+  'Java',
+  'HTML & CSS',
+  'React',
+  'Node.js',
+  'MySQL',
+  'MongoDB',
+  'AWS',
+  'pytest',
+  'Figma',
+  'UX',
+];
+
+/* Also know - :
+   PHP, C#, Next.js, Vite, Tailwind CSS, Bootstrap, jQuery, Express, FastAPI,
+   CodeIgniter, .NET, REST APIs, PostgreSQL, Selenium, Jest, Playwright, JUnit,
+   Postman, Datadog, CloudWatch, Docker, CI/CD, Git, GitHub, Jira, VS Code,
+   Agile / Scrum, Project management */
+
+/* Projects — Home shows the ones with featured: true (compact cards);
+   the Projects page shows all of them (full cards), filtered by cat. */
+export const projects = [
+  {
+    id: 'pink-lane',
+    cat: 'solo',
+    label: 'Solo Project',
+    title: 'Pink Lane',
+    when: '2026',
+    thumb: '/images/pink-lane.jpg',
+    desc: 'A Rush Hour puzzle solver in Python. Pick an easy, medium or hard board and breadth-first search finds the fewest moves to free your car, wrapped in a bold, arcade-style interface I designed.',
+    tags: ['Python', 'Algorithms', 'UI design'],
+    links: [
+      { label: 'live demo', href: 'https://shyskydiva.github.io/rush-hour-solver/', external: true },
+      { label: 'GitHub', href: 'https://github.com/shyskydiva/rush-hour-solver', external: true },
+    ],
+    featured: true,
+  },
+  {
+    id: 'portfolio',
+    cat: 'solo',
+    label: 'Solo Project',
+    title: 'This Portfolio',
+    when: '2026',
+    thumb: '/images/portfolio.jpg',
+    desc: 'The site you\'re on. Designed in Figma and built from scratch in React, with light and dark themes, a layout that scales from phone to desktop, and a contact form that saves messages to MySQL through PHP.',
+    tags: ['React', 'PHP', 'UX', 'MySQL'],
+    links: [{ label: 'GitHub', href: 'https://github.com/shyskydiva/shyanne-portfolio', external: true }],
+    featured: true,
+  },
 ];

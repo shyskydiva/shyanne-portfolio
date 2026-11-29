@@ -12,6 +12,15 @@ html {
   color-scheme: light dark;
 }
 
+/* Smooth scrolling for on-page links (e.g. "float to my projects"),
+   only for people who haven't turned off motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Leave breathing room above a section when a link scrolls to it */
+[id] { scroll-margin-top: 24px; }
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -83,6 +92,16 @@ a { color: inherit; }
 
 .section { margin-top: var(--section-gap); }
 
+/* Section title on the left, a "see all →" link on the right; stacks on mobile */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 15px;
+  margin-bottom: 16px;
+}
+
 /* Page hero (PageHero.jsx): two equal columns — text in one, the
    chibi or contact form in the other. Top-aligned so the kicker starts
    at the same height on every page. Stacks on small screens with the
@@ -95,6 +114,12 @@ a { color: inherit; }
   margin-top: var(--page-top);
 }
 .hero > .avatar { justify-self: center; }
+.hero__actions {  /* buttons under the lead */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 24px;
+}
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
@@ -129,7 +154,7 @@ h1, h2, h3, h4,
 .card-title    { font-size: var(--text-lg); }
 .item-title    { font-size: var(--text-base); overflow-wrap: anywhere; }  /* job titles, contact values (long URLs wrap) */
 .field-label   { font-size: var(--text-sm); }
-.label         { font-size: var(--text-sm); color: var(--pink); }
+.label         { font-size: var(--text-sm); color: var(--pink); display: inline-flex; align-items: center; gap: 6px; }  /* card labels, icon + text */
 
 .lead {
   margin-top: var(--lead-gap);

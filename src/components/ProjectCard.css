@@ -1,14 +1,16 @@
 /* Card shell (padding, radius, shadow) comes from .card / .card--compact
    in global.css. This file only handles the inside of the card. */
-.project-card {
+
+.project-card__body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0; /* lets long titles wrap instead of pushing the card wider */
 }
 
-/* Image well: sky gradient behind, 16:9 so its height follows the card width */
+/* Image well: sky gradient behind the screenshot */
 .project-card__thumb {
-  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-inner);
   background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 50%, var(--bg) 100%);
@@ -24,11 +26,40 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
+  align-self: stretch;
 }
 .project-card__label {
   font-family: var(--font-display);
   font-size: var(--text-sm);
   color: var(--accent);
+}
+
+/* ---------- Compact (Home): image left, text right ---------- */
+.project-card--compact {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+/* Same shape as the screenshots (1000 × 544) so nothing gets cropped.
+   96px wide on mobile → 140px on desktop (≈ the 82px Figma height); height follows width. */
+.project-card--compact .project-card__thumb {
+  flex: none;
+  width: clamp(96px, 3.318vw + 82.66px, 140px);
+  aspect-ratio: 1000 / 544;
+}
+/* Title: 16px on mobile → 20px on desktop (Figma) */
+.project-card--compact .card-title {
+  font-size: clamp(16px, 0.302vw + 14.79px, 20px);
+}
+
+/* ---------- Full (Projects): image on top ---------- */
+.project-card--full {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.project-card--full .project-card__thumb {
+  aspect-ratio: 16 / 9; /* height follows the card width */
 }
 
 .project-card__links {

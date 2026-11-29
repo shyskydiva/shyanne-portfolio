@@ -1,0 +1,64 @@
+/* Home page — the cards under the hero and the featured projects.
+   Card shell, labels and text styles come from global.css. */
+
+/* Cards keep their own height (as in Figma) instead of stretching to match */
+.home-cards { align-items: start; }
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+/* ---------- Co-op progress bar ---------- */
+.progress {
+  display: flex;
+  gap: 8px;
+  align-self: stretch;
+  margin-top: 19px;
+}
+.progress__step {
+  flex: 1;
+  padding-block: 4px; /* 8px tall from padding — no fixed height */
+  border-radius: var(--radius-pill);
+  background: var(--chip);
+}
+.progress__step.is-done { background: var(--accent); }
+
+/* ---------- Experience & Leadership list ---------- */
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-self: stretch;
+  padding: 0 0 0 3px;
+  margin: 0;
+  list-style: none;
+}
+
+/* star | role | date (date right-aligned) */
+.highlights__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+}
+.highlights__item svg {
+  width: 10px;
+  height: 10px;
+  color: var(--star);
+}
+.highlights__date {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Featured projects ---------- */
+/* Up to 3 columns (~496px each at 1728, as in Figma). auto-fill keeps
+   empty slots, so 2 projects stay card-sized instead of stretching wide. */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: var(--grid-gap);
+}

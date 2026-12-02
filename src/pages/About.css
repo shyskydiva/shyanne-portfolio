@@ -1,0 +1,91 @@
+/* About page — fact cards, work experience and skills.
+   Card shell, text styles, tags and the hero come from global.css. */
+
+/* ---------- Quick facts (3 cards; stacked on phones) ---------- */
+.facts { margin-bottom: 0; }
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fact dd { margin: 0; }
+.fact__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-weight: 400; /* Mochiy only has one weight; without this the browser fakes a bold */
+  font-size: var(--text-sm);
+}
+.fact__title svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Two columns: experience (wider) + skills ---------- */
+/* 968 : 530 at 1728, as in Figma; stacks on phones */
+.about-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 968fr) minmax(0, 530fr);
+  align-items: start;
+  gap: var(--grid-gap);
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.about-card__next { margin-top: 16px; } /* space before "Looking for" */
+
+/* ---------- Job entries ---------- */
+.jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: stretch;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* star | role    | dates
+   .    | company
+   .    | summary          */
+.job {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'icon role    dates'
+    '.    org     org'
+    '.    summary summary';
+  align-items: baseline;
+  gap: 5px 9px;
+}
+.job > svg {
+  grid-area: icon;
+  width: 14px;
+  height: 14px;
+  color: var(--star);
+}
+.job__role    { grid-area: role; }
+.job__dates   { grid-area: dates; text-align: right; }
+.job__org     { grid-area: org; color: var(--accent); font-size: var(--text-sm); font-weight: 700; }
+.job__summary { grid-area: summary; max-width: 726px; font-size: var(--text-sm); }
+
+@media (max-width: 760px) {
+  .about-columns { grid-template-columns: minmax(0, 1fr); }
+
+  /* Dates move under the role on phones (Figma) */
+  .job {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'icon role'
+      '.    dates'
+      '.    org'
+      '.    summary';
+  }
+  .job__dates { text-align: left; }
+}

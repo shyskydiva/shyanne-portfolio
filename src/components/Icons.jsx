@@ -58,3 +58,10 @@ export const ArrowDownIcon = () => (
     <path d="M12 5v14M6 13l6 6 6-6" />
   </svg>
 );
+
+/* Open book — the "Studying" card on the About page */
+export const BookIcon = () => (
+  <svg {...base} strokeWidth="2.2">
+    <path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13" />
+  </svg>
+);

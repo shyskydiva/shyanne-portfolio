@@ -178,6 +178,8 @@ h1, h2, h3, h4,
   color: var(--muted);
 }
 
+.lead + .lead { margin-top: 1em; }  /* second paragraph of a two-paragraph lead (About) */
+
 .card-text {  /* descriptions inside cards */
   font-size: var(--text-base);
   line-height: 1.5;

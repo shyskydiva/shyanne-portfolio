@@ -25,6 +25,21 @@ export const highlights = [
   { text: 'Vice President: User Experience Club (UX Club)', date: 'Jan 2023 - May 2023' },
 ];
 
+/* About page — bio paragraphs, the three fact cards, and what you're looking for.
+   Each fact's `icon` picks an icon in About.jsx: 'cloud', 'book' or 'moon'. */
+export const about = {
+  bio: [
+    "I'm a 5th year Web and Mobile Computing student at RIT who loves the part of software people actually see and touch. I like figuring out why something feels confusing, then making it feel obvious.",
+    "Outside of class I'm a TA and an RA, so I spend a lot of my time helping people get unstuck. That shows up in how I build: full-stack apps that are reliable on the inside and friendly on the outside.",
+  ],
+  facts: [
+    { icon: 'cloud', title: 'Based in', text: 'Rochester, NY' },
+    { icon: 'book', title: 'Studying', text: 'Web and Mobile Computing, RIT' },
+    { icon: 'moon', title: 'Off the clock', text: 'Reading, Minecraft, Anime' },
+  ],
+  lookingFor: 'Full-time full-stack, software developer or UX roles, starting May 2027.',
+};
+
 export const experience = [
   {
     role: 'Test Engineer Co-op',

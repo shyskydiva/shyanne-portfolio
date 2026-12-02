@@ -1,0 +1,71 @@
+/* Contact page — link cards and the form card.
+   Hero, cards, buttons and form fields come from global.css. */
+
+/* ---------- Link cards (under the hero text) ---------- */
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: var(--section-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Whole card is the link: icon pill | label + value */
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+/* Floats up like the buttons, since it's clickable */
+.contact-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 11px 0 var(--line);
+}
+
+/* Sky-colored pill behind the icon, 66 × 60 in Figma */
+.contact-link__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 21px;
+  border-radius: var(--radius-pill);
+  background: var(--sky1);
+  color: var(--accent);
+}
+
+.contact-link__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* lets the long LinkedIn path wrap */
+}
+.contact-link__label {
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+
+/* ---------- Form card ---------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.contact-form__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contact-form__title svg {
+  width: 20px;
+  height: 12px;
+}
+.contact-form__status:empty { display: none; } /* no gap until there's a message */
+
+/* Desktop: the form starts level with the title, not the kicker (Figma) */
+@media (min-width: 761px) {
+  .contact-form { margin-top: 43px; }
+}

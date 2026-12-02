@@ -6,6 +6,7 @@ export const site = {
   github: 'https://github.com/shyskydiva',
   linkedin: 'https://www.linkedin.com/in/shyanne-cortes-2806912bb',
   resume: '/shyanne-cortes-resume.pdf', // put the PDF in /public
+  contactEndpoint: '/api/contact.php', // PHP script that saves form messages to MySQL (to be built)
 };
 
 export const currentRole = {

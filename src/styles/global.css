@@ -351,7 +351,7 @@ h1, h2, h3, h4,
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px; /* label → input (Figma) */
 }
 
 .input {
@@ -365,6 +365,22 @@ h1, h2, h3, h4,
 }
 .input::placeholder { color: var(--muted); }
 .input:hover { border-color: var(--accent); }
+/* Dropdown: native <select> with our own chevron (wrap it in .select) */
+.select { position: relative; }
+.select .input {
+  appearance: none;
+  padding-right: 52px; /* room for the chevron */
+  cursor: pointer;
+}
+.select svg {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--muted);
+  pointer-events: none; /* clicks go through to the select */
+}
+
 textarea.input {
   min-height: 9em;  /* starting size; can grow */
   resize: vertical;

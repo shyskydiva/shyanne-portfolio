@@ -1,0 +1,11 @@
+# React Router on GoDaddy (Apache):
+# page URLs like /about or /projects don't exist as real files, so send them to
+# index.html and let React show the right page. Real files (images, favicon,
+# /api/contact.php) are served as-is.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>

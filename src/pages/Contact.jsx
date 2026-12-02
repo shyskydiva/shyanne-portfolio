@@ -12,6 +12,7 @@ const LINKS = [
   { label: 'GitHub', value: site.github.replace('https://github.com/', ''), href: site.github, icon: <GitHubIcon />, external: true },
 ];
 
+// Must match TOPICS in public/api/contact.php
 const TOPICS = ['A full-time role', 'A project collaboration', 'Just saying hi', 'Something else'];
 
 /* Contact: hero + link cards on the left, the "Send a little cloud" form on the right */
@@ -48,6 +49,13 @@ export default function Contact() {
 
       {/* Native required / type="email" checks run before handleSubmit */}
       <form className="form" onSubmit={handleSubmit}>
+        {/* Spam trap: hidden from people and screen readers, but bots fill it in,
+            and contact.php quietly drops any message where it isn't empty */}
+        <div className="visually-hidden" aria-hidden="true">
+          <label htmlFor="website">Leave this empty</label>
+          <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+
         <div className="field">
           <label className="field-label" htmlFor="name">Your name</label>
           <input className="input" id="name" name="name" autoComplete="name" placeholder="Jordan Lee" required />

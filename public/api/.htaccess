@@ -1,0 +1,5 @@
+# Keep the settings file private: it can't be opened in a browser,
+# only read by contact.php on the server.
+<Files "config.php">
+  Require all denied
+</Files>
